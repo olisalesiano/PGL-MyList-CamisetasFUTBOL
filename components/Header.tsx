@@ -1,13 +1,27 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { Camiseta } from "../App";
 
-const Header = () => {
+interface HeaderProps {
+  camisetas: Camiseta[];
+}
+
+const Header = ({ camisetas }: HeaderProps) => {
+  const camisetasSeleccionadas = camisetas.filter((c) => c.seleccionada);
+  const precioTotal = camisetasSeleccionadas.reduce(
+    (total, c) => total + c.precio,
+    0
+  );
+  const cantidadSeleccionada = camisetasSeleccionadas.length;
+
   return (
     <View style={styles.headerContainer}>
       <View style={styles.contentContainer}>
         <View style={styles.textContainer}>
-          <Text style={styles.text}>Precio seleccionado:</Text>
-          <Text style={styles.text}>Camisetas seleccionadas:</Text>
+          <Text style={styles.text}>Precio seleccionado: {precioTotal}€</Text>
+          <Text style={styles.text}>
+            Camisetas seleccionadas: {cantidadSeleccionada}
+          </Text>
         </View>
       </View>
     </View>
@@ -16,10 +30,10 @@ const Header = () => {
 
 const styles = StyleSheet.create({
   headerContainer: {
-    backgroundColor: "#1A237E",
+    backgroundColor: "#A8D8EA",
     paddingTop: 55,
-    paddingBottom: 15,
-    paddingHorizontal: 25,
+    paddingBottom: 12,
+    paddingHorizontal: 20,
   },
   contentContainer: {
     flexDirection: "row",
@@ -30,10 +44,10 @@ const styles = StyleSheet.create({
     flexDirection: "column",
   },
   text: {
-    color: "white",
+    color: "#1a1a1a",
     fontSize: 16,
     fontWeight: "bold",
-    margin: 2.5,
+    margin: 2,
   },
 });
 
