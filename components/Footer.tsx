@@ -1,10 +1,4 @@
 import React, { useState } from "react";
-<<<<<<< Updated upstream
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-
-const Footer = () => {
-  const [modalVisible, setModalVisible] = useState(false);
-=======
 import {
   Modal,
   Pressable,
@@ -48,28 +42,11 @@ const Footer = ({ camisetas, setCamisetas }: FooterProps) => {
     setModalVisible(false);
   };
 
->>>>>>> Stashed changes
   return (
     <View style={styles.container}>
       <Pressable onPress={() => setModalVisible(true)}>
         <Text style={styles.buttonText}>Añadir Camiseta</Text>
       </Pressable>
-<<<<<<< Updated upstream
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          setModalVisible(!modalVisible);
-        }}
-      >
-        <View style={styles.modalContainer}>
-          <View style={styles.modalContent}>
-            <Text>Hello World!</Text>
-            <Pressable onPress={() => setModalVisible(!modalVisible)}>
-              <Text>Hide Modal</Text>
-            </Pressable>
-=======
 
       <Modal visible={modalVisible} transparent={true} animationType="slide">
         <View style={styles.modalContainer}>
@@ -151,7 +128,6 @@ const Footer = ({ camisetas, setCamisetas }: FooterProps) => {
                 <Text style={{ color: "white" }}>Crear</Text>
               </Pressable>
             </View>
->>>>>>> Stashed changes
           </View>
         </View>
       </Modal>
@@ -161,21 +137,6 @@ const Footer = ({ camisetas, setCamisetas }: FooterProps) => {
 
 const styles = StyleSheet.create({
   container: {
-<<<<<<< Updated upstream
-    backgroundColor: "#0D47A1",
-    padding: 25,
-    alignItems: "center",
-    justifyContent: "center",
-    height: 100,
-  },
-  buttonText: {
-    fontSize: 18,
-    color: "white",
-  },
-  modalContainer: {
-    backgroundColor: "rgba(0,0,0,0.5)",
-    height: "100%",
-=======
     backgroundColor: "#00CED1",
     padding: 20,
     alignItems: "center",
@@ -190,7 +151,6 @@ const styles = StyleSheet.create({
   modalContainer: {
     backgroundColor: "rgba(0,0,0,0.5)",
     flex: 1,
->>>>>>> Stashed changes
     justifyContent: "center",
     alignItems: "center",
   },
@@ -198,8 +158,6 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     padding: 20,
     borderRadius: 10,
-<<<<<<< Updated upstream
-=======
     width: "85%",
     maxHeight: "80%",
   },
@@ -284,7 +242,6 @@ const styles = StyleSheet.create({
   },
   modalButtonDisabled: {
     opacity: 0.5,
->>>>>>> Stashed changes
   },
 });
 
